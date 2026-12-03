@@ -23,10 +23,7 @@ pygame.key.set_repeat(0)
 def play_note(n):
     match n:
         case 1:
-            pygame.mixer.Sound.play(pygame.mixer.Sound(file="C:/Users/User/Downloads/01_button1.wav"))
-
-def key che]
-
+            pygame.mixer.Sound.play(pygame.mixer.Sound(file="res/sound/input/note.wav"))
 
 while running:
     for event in pygame.event.get():
