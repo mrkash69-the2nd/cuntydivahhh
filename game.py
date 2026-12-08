@@ -66,9 +66,13 @@ def CheckForInput():
         PlaySound(1)
         action_button_squ = True
 
+def Draw():
+    pygame.Surface.fill(screen, (255,255,255))
 
 while running:
+
     CheckForInput()
+
     pygame.display.flip()
     dt = clock.tick(60) / 1000
 
