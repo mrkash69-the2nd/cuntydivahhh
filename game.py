@@ -1,10 +1,8 @@
 import pygame
-
-
 from moviepy.editor import VideoFileClip
 
 # background video stuff
-clip = VideoFileClip("video.mp4")
+clip = VideoFileClip("res/bitmap/movie/Miku_Jingle_Bells.mp4")
 clip.preview()
 
 # pygame setup
