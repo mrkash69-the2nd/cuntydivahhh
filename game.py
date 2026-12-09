@@ -1,5 +1,12 @@
 import pygame
 
+
+from moviepy.editor import VideoFileClip
+
+# background video stuff
+clip = VideoFileClip("video.mp4")
+clip.preview()
+
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
