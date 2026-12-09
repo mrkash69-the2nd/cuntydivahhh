@@ -1,16 +1,13 @@
 import pygame
 from moviepy.editor import VideoFileClip
 
-# background video stuff
-clip = VideoFileClip("res/bitmap/movie/Miku_Jingle_Bells.mp4")
-clip.preview()
-
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 running = True
 dt = 0
+clip = VideoFileClip("res/bitmap/movie/Miku_Jingle_Bells.mp4")
 
 # button check
 
@@ -77,6 +74,7 @@ def Draw():
 while running:
 
     CheckForInput()
+    Draw()
 
     pygame.display.flip()
     dt = clock.tick(60) / 1000
