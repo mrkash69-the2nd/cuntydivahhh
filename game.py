@@ -1,5 +1,10 @@
 import pygame
 from moviepy import VideoFileClip
+import moviepy
+
+pygame.init()
+video = moviepy.VideoFileClip("C:/Users/as20877/Downloads/cuntydivahhh/res/bitmap/movie/Miku_Jingle_Bells.mp4")
+video.preview()
 
 # pygame setup
 pygame.init()
@@ -7,7 +12,6 @@ screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
 running = True
 dt = 0
-clip = VideoFileClip("res/bitmap/movie/Miku_Jingle_Bells.mp4")
 
 # button check
 
@@ -25,7 +29,7 @@ pygame.key.set_repeat(0)
 def PlaySound(n):
     match n:
         case 1:
-            pygame.mixer.Sound.play(pygame.mixer.Sound(file="res/sound/input/note.wav"))
+            pygame.mixer.Sound.play(pygame.mixer.Sound(file="C:/Users/as20877/Downloads/cuntydivahhh/res/sound/input/note.wav"))
 
 def CheckForInput():
     global running
