@@ -1,5 +1,5 @@
 import pygame
-from moviepy.editor import VideoFileClip
+from moviepy import VideoFileClip
 
 # pygame setup
 pygame.init()
