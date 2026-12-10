@@ -1,17 +1,16 @@
 import pygame
 from moviepy import VideoFileClip
-import moviepy
 
 pygame.init()
-video = moviepy.VideoFileClip("C:/Users/as20877/Downloads/cuntydivahhh/res/bitmap/movie/Miku_Jingle_Bells.mp4")
-video.preview()
 
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
 clock = pygame.time.Clock()
+clip = VideoFileClip("C:/Users/as20877/Downloads/Miku_Jingle_Bells.mp4")
+pygame.key.set_repeat(0)
 running = True
-dt = 0
+start_ticks = pygame.time.get_ticks()
 
 # button check
 
@@ -24,10 +23,13 @@ action_button_squ = False
 
 pygame.mixer.init()
 
-pygame.key.set_repeat(0)
+if clip.audio:
+    clip.audio.write_audiofile("C:/Users/as20877/Downloads/cuntydivahhh/res/temp_audio.mp3", logger=None)
+    pygame.mixer.music.load("C:/Users/as20877/Downloads/cuntydivahhh/res/temp_audio.mp3")
+    pygame.mixer.music.play()
 
-def PlaySound(n):
-    match n:
+def PlaySound(sound):
+    match sound:
         case 1:
             pygame.mixer.Sound.play(pygame.mixer.Sound(file="C:/Users/as20877/Downloads/cuntydivahhh/res/sound/input/note.wav"))
 
@@ -72,8 +74,27 @@ def CheckForInput():
         PlaySound(1)
         action_button_squ = True
 
+def DrawGUI(surface):
+
+    pygame.draw.circle(surface, (255, 0, 0), (100, 100), 50)
+
 def Draw():
-    pygame.Surface.fill(screen, (255,255,255))
+    current_time = (pygame.time.get_ticks() - start_ticks) / 1000.0
+
+    while current_time >= clip.duration:
+        running = False
+        continue
+
+    frame = clip.get_frame(current_time)
+    frame_surface = pygame.surfarray.make_surface(frame.swapaxes(0, 1))
+    frame_surface = pygame.transform.scale(frame_surface, (1280, 720))
+
+    DrawGUI(frame_surface)
+
+    screen.blit(frame_surface, (0, 0))
+    pygame.display.flip()
+    
+    clock.tick(clip.fps)
 
 while running:
 
@@ -81,6 +102,5 @@ while running:
     Draw()
 
     pygame.display.flip()
-    dt = clock.tick(60) / 1000
 
 pygame.quit()
