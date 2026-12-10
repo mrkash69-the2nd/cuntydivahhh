@@ -1,8 +1,6 @@
 import pygame
 from moviepy import VideoFileClip
 
-pygame.init()
-
 # pygame setup
 pygame.init()
 screen = pygame.display.set_mode((1280, 720))
@@ -11,6 +9,7 @@ clip = VideoFileClip("C:/Users/as20877/Downloads/Miku_Jingle_Bells.mp4")
 pygame.key.set_repeat(0)
 running = True
 start_ticks = pygame.time.get_ticks()
+pygame.mixer.init()
 
 # button check
 
@@ -19,14 +18,11 @@ action_button_o = False
 action_button_tri = False
 action_button_squ = False
 
-# init bullshit
-
-pygame.mixer.init()
-
-if clip.audio:
-    clip.audio.write_audiofile("C:/Users/as20877/Downloads/cuntydivahhh/res/temp_audio.mp3", logger=None)
-    pygame.mixer.music.load("C:/Users/as20877/Downloads/cuntydivahhh/res/temp_audio.mp3")
-    pygame.mixer.music.play()
+def init():
+    if clip.audio:
+        clip.audio.write_audiofile("C:/Users/as20877/Downloads/cuntydivahhh/res/temp_audio.mp3", logger=None)
+        pygame.mixer.music.load("C:/Users/as20877/Downloads/cuntydivahhh/res/temp_audio.mp3")
+        pygame.mixer.music.play()
 
 def PlaySound(sound):
     match sound:
@@ -95,6 +91,8 @@ def Draw():
     pygame.display.flip()
     
     clock.tick(clip.fps)
+
+init()
 
 while running:
 
